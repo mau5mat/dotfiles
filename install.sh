@@ -39,6 +39,34 @@ install_nerd_font() {
   echo "  $name Nerd Font"
 }
 
+# Hex (voice dictation) rpm, verified against the SHA-256 in its release manifest.
+install_hex() {
+  local arch base="https://anoma.ly" manifest url sum tmp
+  command -v hex &>/dev/null && return
+  arch="$(uname -m)"; case "$arch" in x86_64) arch=x64 ;; aarch64) arch=arm64 ;; esac
+  manifest="$(curl -fsSL "$base/release/hex/desktop/stable.json")"
+  url="$(jq -r --arg t "linux-$arch-rpm" '.release.targets[$t].url' <<<"$manifest")"
+  sum="$(jq -r --arg t "linux-$arch-rpm" '.release.targets[$t].sha256' <<<"$manifest")"
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/hex.rpm" "$base$url"
+  echo "$sum  $tmp/hex.rpm" | sha256sum -c --quiet --strict
+  sudo dnf install -y "$tmp/hex.rpm"
+  rm -rf "$tmp"
+  echo "  Hex $(jq -r '.release.version' <<<"$manifest")"
+}
+
+# herdr app (+ herdr-core) → ~/.local. The vendor installer was read before being added here;
+# it is saved to a file and run, not piped. It re-checks its own download, but the checksum
+# comes from the same server, so this trusts releases.herdr.dev. The app updates itself.
+install_herdr() {
+  local tmp
+  [ -e "$HOME/.local/bin/herdr-app" ] && return
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/install.sh" https://releases.herdr.dev/app/install.sh
+  sh "$tmp/install.sh"
+  rm -rf "$tmp"
+}
+
 # ── Packages ────────────────────────────────────────────────────────────────
 case "$(uname -s)" in
   Darwin)
@@ -64,6 +92,10 @@ case "$(uname -s)" in
     install_release jesseduffield/lazygit lazygit
     install_release jesseduffield/lazydocker lazydocker
     install_release jorgerojas26/lazysql lazysql
+
+    echo "==> Installing Hex and herdr"
+    install_hex
+    install_herdr
 
     echo "==> Installing fonts"
     install_nerd_font FiraCode

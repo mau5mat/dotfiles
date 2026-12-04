@@ -47,3 +47,5 @@ Git reads `~/.gitconfig.local` last, so it overrides the tracked `.gitconfig`. T
 - **Rust**: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
 - **Haskell**: on Fedora, first install ghcup with `curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh`; then `ghcup tui` to install GHC + Cabal, and install `haskell-language-server` via Mason in Neovim
 - **Neovim**: launch and run `:Lazy` to install plugins, then `:TSInstall all` for treesitter parsers
+- **Hex** (voice dictation): installed by the Brewfile via the `anomalyco/tap` tap on macOS, and by `install.sh` on Fedora (rpm checked against the SHA-256 in Hex's release manifest). Open it once to grant permissions and download a speech model.
+- **herdr** (agent control center): not in Homebrew. On macOS, download the app from https://herdr.dev, or read the installer script on its download page before running it. On Fedora, `install.sh` runs that vendor installer (saved to a file, not piped) into `~/.local`; it trusts releases.herdr.dev, and the app updates itself. Its config lives in `~/.config/herdr-app`.

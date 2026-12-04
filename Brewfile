@@ -1,3 +1,6 @@
+# Taps
+tap "anomalyco/tap"
+
 # Core tools
 brew "bat"
 brew "difftastic"
@@ -28,6 +31,7 @@ brew "lazysql"
 
 # Apps
 cask "kitty"
+cask "hex"
 
 # Fonts
 cask "font-fira-code-nerd-font"

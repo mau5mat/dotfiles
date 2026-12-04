@@ -1,7 +1,8 @@
 # Fedora equivalent of the Brewfile, installed with dnf by install.sh.
 # Not here: lazygit/lazydocker/lazysql and the Nerd Font (no dnf packages,
-# install.sh fetches release binaries), ghcup/rustup/pyenv (own installers),
-# prettier (LazyVim installs it through Mason).
+# install.sh fetches release binaries), Hex (rpm fetched and checksummed by
+# install.sh), herdr (vendor installer run by install.sh), ghcup/rustup/pyenv
+# (own installers), prettier (LazyVim installs it through Mason).
 
 # Core tools
 bat
